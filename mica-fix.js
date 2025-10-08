@@ -543,34 +543,36 @@
     };
 
     /*! Miller ICA Image Loader Behavior */
-    class MillerICAImageLoader {
-        static id = "MillerICAImageLoader";
+    class MillerICAEnhanced {
+        static id = "MillerICAEnhanced";
         
         static init() {
             return {
                 state: {
-                    imagesProcessed: 0,
-                    lazyImagesFound: 0,
+                    highResImages: 0,
+                    placeholdersReplaced: 0,
+                    exhibitionLinks: 0,
                     scrollsCompleted: 0,
-                    totalInteractions: 0
+                    thumbnailsProcessed: 0
                 },
                 opts: {
-                    maxScrollAttempts: 10,
-                    scrollDelay: 1000,
-                    waitAfterScroll: 3000,
-                    forceLoadAllImages: true,
-                    maxRuntime: 45000
+                    maxScrolls: 20,
+                    scrollDelay: 1500,
+                    waitAfterAction: 3000,
+                    clickThumbnails: true,
+                    maxRuntime: 60000,
+                    viewportWidth: 1920,
+                    viewportHeight: 1080
                 }
             };
         }
 
         static isMatch() {
             const url = window.location.href;
-            const path = window.location.pathname;
             return url.includes("miller-ica.cmu.edu") && 
-                   (path.startsWith("/exhibitions") || 
-                    path.includes("/exhibition/") ||
-                    document.querySelector('img.lazy, img[data-src], img[data-srcset]'));
+                   (url.includes("/exhibitions") || 
+                    url.includes("/exhibition/") ||
+                    document.querySelector('.exhibition, [class*="exhibition"], .gallery, [class*="gallery"]'));
         }
 
         async* run(t) {
@@ -580,233 +582,433 @@
             const startTime = Date.now();
             
             try {
-                yield n("Starting Miller ICA Image Loader behavior");
-                yield n(`Current URL: ${window.location.href}`);
+                yield n("=== MILLER ICA ENHANCED BEHAVIOR STARTED ===");
+                yield n(`URL: ${window.location.href}`);
                 
-                // Initial wait for page to settle
-                yield n("Waiting for initial page load...");
-                await a(3000);
+                // Set larger viewport to trigger high-res images
+                yield* this.setViewport(t);
                 
-                // Step 1: Find and count all lazy images
-                yield* this.findLazyImages(t);
+                // Wait for critical page elements
+                yield* this.waitForExhibitionContent(t);
                 
-                // Step 2: Force load all lazy images
-                if (o.forceLoadAllImages) {
-                    yield* this.forceLoadLazyImages(t);
+                // Process all image containers and exhibition items
+                yield* this.processExhibitionGrid(t);
+                
+                // Aggressive scroll to trigger all lazy loading
+                yield* this.aggressiveScrollStrategy(t, startTime);
+                
+                // Force load all potential image sources
+                yield* this.forceAllImageSources(t);
+                
+                // Click on exhibition thumbnails if enabled
+                if (o.clickThumbnails) {
+                    yield* this.clickExhibitionThumbnails(t);
                 }
                 
-                // Step 3: Scroll to trigger lazy loading
-                yield* this.scrollToLoadImages(t, startTime);
+                // Final comprehensive image processing
+                yield* this.finalImageHarvest(t);
                 
-                // Step 4: Final image processing
-                yield* this.finalImageProcessing(t);
+                yield n(`=== ENHANCED BEHAVIOR COMPLETE ===`);
+                yield n(`High-res images: ${i.highResImages}, Placeholders replaced: ${i.placeholdersReplaced}`);
+                yield n(`Exhibition links: ${i.exhibitionLinks}, Thumbnails processed: ${i.thumbnailsProcessed}`);
                 
-                yield n(`Miller ICA Image Loader complete. Processed ${i.imagesProcessed} images, found ${i.lazyImagesFound} lazy images.`);
-                
-            } catch (t) {
-                yield n(`Miller ICA Image Loader error: ${t.message}`);
+            } catch (error) {
+                yield n(`Enhanced behavior error: ${error.message}`);
+                yield n(`Stack: ${error.stack}`);
             }
         }
 
-        async* findLazyImages(t) {
-            const { Lib: e, state: i, log: n } = t;
-            const { xpathNodes: o } = e;
+        async* setViewport(t) {
+            const { Lib: e, opts: o, log: n } = t;
             
-            const lazySelectors = [
-                '//img[@loading="lazy"]',
-                '//img[contains(@class, "lazy")]',
-                '//img[@data-src]',
-                '//img[@data-srcset]',
-                '//img[contains(@class, "lazyload")]',
-                '//source[@data-srcset]',
-                '//picture source[@data-srcset]'
+            yield n("Setting viewport for high-resolution images...");
+            
+            // Set viewport size to trigger high-res images
+            window.innerWidth = o.viewportWidth;
+            window.innerHeight = o.viewportHeight;
+            document.documentElement.style.width = `${o.viewportWidth}px`;
+            document.documentElement.style.height = `${o.viewportHeight}px`;
+            
+            // Trigger resize event
+            window.dispatchEvent(new Event('resize'));
+            
+            yield n(`Viewport set to ${o.viewportWidth}x${o.viewportHeight}`);
+        }
+
+        async* waitForExhibitionContent(t) {
+            const { Lib: e, log: n } = t;
+            const { sleep: a, waitUntil: o } = e;
+            
+            yield n("Waiting for exhibition content to load...");
+            
+            // Wait for exhibition-specific elements
+            const exhibitionSelectors = [
+                '.exhibition',
+                '[class*="exhibition"]',
+                '.gallery',
+                '.thumbnail',
+                '.grid',
+                '.portfolio',
+                '[data-exhibition]',
+                'img[src*="exhibition"]',
+                'img[src*="gallery"]'
             ];
             
-            for (const selector of lazySelectors) {
-                const elements = Array.from(o(selector));
+            let exhibitionElements = [];
+            for (const selector of exhibitionSelectors) {
+                const elements = document.querySelectorAll(selector);
                 if (elements.length > 0) {
+                    exhibitionElements.push(...Array.from(elements));
                     yield n(`Found ${elements.length} elements with selector: ${selector}`);
-                    i.lazyImagesFound += elements.length;
                 }
             }
             
-            yield n(`Total lazy images found: ${i.lazyImagesFound}`);
+            if (exhibitionElements.length === 0) {
+                yield n("No exhibition-specific elements found, waiting for general content...");
+                await a(5000);
+            } else {
+                yield n(`Found ${exhibitionElements.length} exhibition-related elements total`);
+            }
+            
+            // Wait for any initial images to load
+            await a(3000);
         }
 
-        async* forceLoadLazyImages(t) {
-            const { Lib: e, state: i, opts: o, log: n } = t;
-            const { sleep: a } = e;
+        async* processExhibitionGrid(t) {
+            const { Lib: e, state: i, log: n } = t;
+            const { xpathNodes: o, scrollIntoView: a, sleep: s } = e;
             
-            yield n("Forcing lazy images to load...");
+            yield n("Processing exhibition grid structure...");
             
-            // Force load data-src attributes to src
-            const lazyImages = document.querySelectorAll('img[data-src], img[data-srcset]');
-            let processed = 0;
+            // Look for grid containers that might hold exhibitions
+            const gridSelectors = [
+                '//div[contains(@class, "grid")]',
+                '//div[contains(@class, "row")]',
+                '//div[contains(@class, "container")]//div[contains(@class, "col")]',
+                '//div[contains(@class, "exhibition")]',
+                '//div[contains(@class, "gallery")]',
+                '//section[.//img]',
+                '//div[.//img[contains(@src, "exhibition") or contains(@src, "gallery")]]'
+            ];
             
-            for (const img of lazyImages) {
+            for (const selector of gridSelectors) {
                 try {
-                    if (img.dataset.src && !img.src) {
-                        img.src = img.dataset.src;
-                        processed++;
-                    }
-                    if (img.dataset.srcset && !img.srcset) {
-                        img.srcset = img.dataset.srcset;
-                        processed++;
-                    }
-                    
-                    // Remove lazy loading attributes to ensure immediate loading
-                    img.loading = "eager";
-                    
-                    if (processed % 10 === 0) {
-                        yield n(`Processed ${processed} lazy images...`);
-                        await a(100);
+                    const elements = Array.from(o(selector));
+                    if (elements.length > 0) {
+                        yield n(`Found ${elements.length} grid elements with: ${selector}`);
+                        
+                        for (const element of elements.slice(0, 50)) { // Limit to first 50
+                            await a(s);
+                            yield* this.processGridElement(t, element);
+                        }
                     }
                 } catch (error) {
-                    yield n(`Error processing image: ${error.message}`);
+                    yield n(`Error processing selector ${selector}: ${error.message}`);
                 }
             }
-            
-            i.imagesProcessed += processed;
-            yield n(`Forced ${processed} lazy images to load`);
         }
 
-        async* scrollToLoadImages(t, startTime) {
-            const { Lib: e, state: i, opts: o, log: n } = t;
-            const { sleep: a } = e;
+        async* processGridElement(t, element) {
+            const { Lib: e, state: i, log: n } = t;
+            const { scrollIntoView: o, sleep: a } = e;
             
-            yield n("Scrolling to trigger lazy image loading...");
+            // Scroll element into view
+            o(element, { behavior: "instant", block: "center" });
+            await a(500);
             
-            let scrollAttempt = 0;
-            let lastHeight = document.documentElement.scrollHeight;
+            // Find all images in this element
+            const images = element.querySelectorAll('img');
+            yield n(`Found ${images.length} images in grid element`);
             
-            while (scrollAttempt < o.maxScrollAttempts && (Date.now() - startTime) < o.maxRuntime) {
-                // Scroll to bottom
-                window.scrollTo({
-                    top: document.documentElement.scrollHeight,
-                    behavior: "smooth"
-                });
-                
-                yield n(`Scroll attempt ${scrollAttempt + 1}/${o.maxScrollAttempts}`);
-                await a(o.scrollDelay);
-                
-                // Wait for potential lazy loading
-                yield n("Waiting for images to load after scroll...");
-                await a(o.waitAfterScroll);
-                
-                // Check if we've reached the bottom
-                const newHeight = document.documentElement.scrollHeight;
-                if (newHeight === lastHeight) {
-                    yield n("No new content loaded, stopping scroll");
-                    break;
-                }
-                
-                lastHeight = newHeight;
-                scrollAttempt++;
-                i.scrollsCompleted++;
-                
-                // Process any new lazy images that appeared
-                const newLazyImages = document.querySelectorAll('img[data-src]:not([src]), img[data-srcset]:not([srcset])');
-                if (newLazyImages.length > 0) {
-                    yield n(`Found ${newLazyImages.length} new lazy images after scroll`);
-                    for (const img of newLazyImages) {
-                        if (img.dataset.src) img.src = img.dataset.src;
-                        if (img.dataset.srcset) img.srcset = img.dataset.srcset;
-                        img.loading = "eager";
-                        i.imagesProcessed++;
-                    }
-                    await a(500);
-                }
-                
-                i.totalInteractions++;
-                yield {
-                    state: i,
-                    msg: `Scroll ${scrollAttempt} completed, processed ${i.imagesProcessed} images total`
-                };
+            for (const img of images) {
+                yield* this.forceImageLoad(t, img);
             }
             
-            yield n(`Scroll complete. Total scrolls: ${i.scrollsCompleted}`);
+            // Find and process links
+            const links = element.querySelectorAll('a[href*="exhibition"], a[href*="/20"], a[href*="/19"]');
+            for (const link of links) {
+                i.exhibitionLinks++;
+                yield n(`Found exhibition link: ${link.href}`);
+            }
         }
 
-        async* finalImageProcessing(t) {
+        async* forceImageLoad(t, img) {
             const { Lib: e, state: i, log: n } = t;
             const { sleep: a } = e;
             
-            yield n("Performing final image processing...");
+            const originalSrc = img.src;
+            const originalSrcset = img.srcset;
             
-            // Final pass to ensure all images are loaded
-            const allImages = document.querySelectorAll('img');
-            yield n(`Total images on page: ${allImages.length}`);
+            // Check for data attributes that might contain high-res versions
+            const highResCandidates = [
+                img.dataset.src,
+                img.dataset.srcset,
+                img.dataset.original,
+                img.dataset.large,
+                img.dataset.highres,
+                img.getAttribute('data-lazy-src'),
+                img.getAttribute('data-original')
+            ];
             
-            // Force load any remaining lazy images
-            const remainingLazy = document.querySelectorAll('img[data-src], img[data-srcset]');
-            if (remainingLazy.length > 0) {
-                yield n(`Processing ${remainingLazy.length} remaining lazy images`);
-                for (const img of remainingLazy) {
-                    if (img.dataset.src && !img.src) img.src = img.dataset.src;
-                    if (img.dataset.srcset && !img.srcset) img.srcset = img.dataset.srcset;
-                    i.imagesProcessed++;
-                }
-                await a(1000);
-            }
-            
-            // Scroll through all images one more time to ensure they're in viewport
-            yield n("Final scroll through all images...");
-            for (let index = 0; index < allImages.length; index++) {
-                const img = allImages[index];
-                if (img.offsetParent !== null) { // Only if visible
-                    img.scrollIntoView({
-                        behavior: "instant",
-                        block: "center",
-                        inline: "center"
-                    });
+            for (const candidate of highResCandidates) {
+                if (candidate && candidate !== originalSrc) {
+                    yield n(`Found high-res candidate: ${candidate}`);
                     
-                    if (index % 20 === 0 && index > 0) {
-                        await a(200);
-                        yield n(`Scrolled to image ${index + 1}/${allImages.length}`);
+                    try {
+                        // Create a new image to test if it loads
+                        const testImg = new Image();
+                        testImg.onload = () => {
+                            yield n(`High-res image loaded successfully: ${candidate}`);
+                            img.src = candidate;
+                            i.highResImages++;
+                        };
+                        testImg.onerror = () => {
+                            yield n(`High-res candidate failed: ${candidate}`);
+                        };
+                        testImg.src = candidate;
+                        
+                        await a(1000);
+                    } catch (error) {
+                        yield n(`Error testing high-res candidate: ${error.message}`);
                     }
                 }
             }
             
-            yield n("Final image processing complete");
+            // Force reload of current image with cache busting
+            if (originalSrc && !originalSrc.includes('data:') && !originalSrc.includes('placeholder')) {
+                try {
+                    const timestamp = new Date().getTime();
+                    const separator = originalSrc.includes('?') ? '&' : '?';
+                    const bustedSrc = `${originalSrc}${separator}_=${timestamp}`;
+                    
+                    img.src = bustedSrc;
+                    i.placeholdersReplaced++;
+                    yield n(`Cache-busted image: ${bustedSrc}`);
+                    await a(500);
+                } catch (error) {
+                    yield n(`Error cache-busting image: ${error.message}`);
+                }
+            }
+            
+            // Remove any lazy loading attributes
+            img.loading = 'eager';
+            img.removeAttribute('loading');
+        }
+
+        async* aggressiveScrollStrategy(t, startTime) {
+            const { Lib: e, state: i, opts: o, log: n } = t;
+            const { sleep: a, waitUntil: s } = e;
+            
+            yield n("Starting aggressive scroll strategy...");
+            
+            let scrollCount = 0;
+            const scrollIncrement = 300;
+            let currentPosition = 0;
+            const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+            
+            while (scrollCount < o.maxScrolls && currentPosition < maxScroll && (Date.now() - startTime) < o.maxRuntime) {
+                // Scroll in smaller increments to ensure all images are triggered
+                currentPosition += scrollIncrement;
+                window.scrollTo({
+                    top: currentPosition,
+                    behavior: 'instant'
+                });
+                
+                scrollCount++;
+                i.scrollsCompleted++;
+                
+                yield n(`Scroll ${scrollCount}/${o.maxScrolls} - Position: ${currentPosition}/${maxScroll}`);
+                
+                // Wait for images to load after scroll
+                await a(o.scrollDelay);
+                
+                // Process any new images that came into view
+                const visibleImages = Array.from(document.querySelectorAll('img')).filter(img => {
+                    const rect = img.getBoundingClientRect();
+                    return rect.top >= 0 && rect.bottom <= window.innerHeight;
+                });
+                
+                for (const img of visibleImages) {
+                    yield* this.forceImageLoad(t, img);
+                }
+                
+                // Small delay between scrolls
+                await a(200);
+            }
+            
+            yield n(`Aggressive scroll completed: ${scrollCount} scrolls`);
+        }
+
+        async* forceAllImageSources(t) {
+            const { Lib: e, state: i, log: n } = t;
+            const { sleep: a } = e;
+            
+            yield n("Forcing all potential image sources to load...");
+            
+            // Handle picture elements
+            const pictures = document.querySelectorAll('picture');
+            yield n(`Found ${pictures.length} picture elements`);
+            
+            for (const picture of pictures) {
+                const sources = picture.querySelectorAll('source');
+                const img = picture.querySelector('img');
+                
+                for (const source of sources) {
+                    if (source.dataset.srcset && !source.srcset) {
+                        source.srcset = source.dataset.srcset;
+                        i.highResImages++;
+                        yield n(`Forced source srcset: ${source.dataset.srcset}`);
+                    }
+                }
+                
+                if (img) {
+                    yield* this.forceImageLoad(t, img);
+                }
+            }
+            
+            // Handle background images
+            const elementsWithBg = document.querySelectorAll('[style*="background-image"], [class*="background"]');
+            yield n(`Found ${elementsWithBg.length} elements with potential background images`);
+            
+            for (const element of elementsWithBg) {
+                const style = window.getComputedStyle(element);
+                const bgImage = style.backgroundImage;
+                
+                if (bgImage && bgImage !== 'none') {
+                    const urlMatch = bgImage.match(/url\(["']?(.*?)["']?\)/);
+                    if (urlMatch && urlMatch[1]) {
+                        yield n(`Found background image: ${urlMatch[1]}`);
+                        i.highResImages++;
+                    }
+                }
+            }
+            
+            await a(2000);
+        }
+
+        async* clickExhibitionThumbnails(t) {
+            const { Lib: e, state: i, log: n } = t;
+            const { sleep: a, scrollIntoView: o } = e;
+            
+            yield n("Clicking exhibition thumbnails to trigger high-res loads...");
+            
+            // Find clickable exhibition elements
+            const thumbnailSelectors = [
+                'a[href*="exhibition"] img',
+                '.thumbnail img',
+                '.gallery-item img',
+                '.exhibition-item img',
+                '[data-exhibition] img',
+                '.grid img[src*="exhibition"]',
+                '.row img[src*="exhibition"]'
+            ];
+            
+            const thumbnails = [];
+            for (const selector of thumbnailSelectors) {
+                const elements = document.querySelectorAll(selector);
+                thumbnails.push(...Array.from(elements));
+            }
+            
+            yield n(`Found ${thumbnails.length} potential thumbnails to click`);
+            
+            for (const thumbnail of thumbnails.slice(0, 20)) { // Limit to first 20
+                try {
+                    i.thumbnailsProcessed++;
+                    
+                    // Find the clickable parent (usually an <a> tag)
+                    let clickable = thumbnail.closest('a');
+                    if (!clickable && thumbnail.parentElement) {
+                        clickable = thumbnail.parentElement;
+                    }
+                    
+                    if (clickable && clickable.click) {
+                        yield n(`Clicking thumbnail ${i.thumbnailsProcessed}/${thumbnails.length}`);
+                        o(clickable, { behavior: "instant", block: "center" });
+                        await a(1000);
+                        clickable.click();
+                        await a(3000);
+                        
+                        // Go back if we navigated away
+                        if (window.location.href !== t.initialUrl) {
+                            window.history.back();
+                            await a(2000);
+                        }
+                    }
+                } catch (error) {
+                    yield n(`Error clicking thumbnail: ${error.message}`);
+                }
+            }
+        }
+
+        async* finalImageHarvest(t) {
+            const { Lib: e, state: i, log: n } = t;
+            const { sleep: a } = e;
+            
+            yield n("Performing final image harvest...");
+            
+            // One final pass through all images
+            const allImages = document.querySelectorAll('img');
+            yield n(`Final harvest: ${allImages.length} total images found`);
+            
+            let highResCount = 0;
+            for (const img of allImages) {
+                const src = img.src || img.currentSrc;
+                if (src && !src.includes('data:') && !src.includes('placeholder')) {
+                    // Check if image is likely high-res (based on URL patterns)
+                    if (src.includes('large') || src.includes('high') || src.includes('original') || 
+                        src.includes('1920') || src.includes('1080') || src.includes('1440')) {
+                        highResCount++;
+                    }
+                    
+                    // Force one final reload
+                    img.loading = 'eager';
+                }
+            }
+            
+            i.highResImages = highResCount;
+            yield n(`Final count: ${highResCount} high-resolution images identified`);
+            
+            // Wait for any final loads
+            await a(3000);
         }
 
         async awaitPageLoad(t) {
             const { Lib: e, log: i } = t;
             const { sleep: o, waitUntil: n } = e;
             
-            i("MillerICAImageLoader waiting for page to fully load");
+            i("Enhanced Miller ICA behavior waiting for page...");
             
-            // Wait for key elements that indicate the page is ready
+            // Store initial URL for navigation detection
+            t.initialUrl = window.location.href;
+            
+            // Wait for exhibition-specific content
             await n(() => {
-                return document.readyState === 'complete' && 
-                       document.querySelector('body') !== null &&
-                       (document.querySelector('img') !== null || 
-                        document.querySelector('.exhibition') !== null ||
-                        document.querySelector('[data-src]') !== null);
-            }, 10000);
+                return document.querySelector('body') && 
+                       (document.querySelector('.exhibition') || 
+                        document.querySelector('[class*="exhibition"]') ||
+                        document.querySelector('img[src*="exhibition"]') ||
+                        document.readyState === 'complete');
+            }, 20000);
             
-            // Additional wait for any initial lazy loading
-            await o(3000);
-            
-            i("Page load wait complete");
+            await o(5000);
+            i("Enhanced page load wait complete");
         }
     }
 
     // Install the behavior
     if (typeof self !== 'undefined') {
         if (self.__bx_behaviors) {
-            self.__bx_behaviors.load(MillerICAImageLoader);
-            console.log("[MILLER-ICA-IMAGE-LOADER] Behavior loaded successfully");
+            self.__bx_behaviors.load(MillerICAEnhanced);
+            console.log("[MILLER-ICA-ENHANCED] Behavior loaded successfully");
         } else {
-            console.log("[MILLER-ICA-IMAGE-LOADER] Behavior system not available, but behavior is defined");
-            self.MillerICAImageLoader = MillerICAImageLoader;
+            console.log("[MILLER-ICA-ENHANCED] Behavior system not available");
+            self.MillerICAEnhanced = MillerICAEnhanced;
         }
     }
 
-    // Export for module systems
     if (typeof module !== 'undefined' && module.exports) {
-        module.exports = MillerICAImageLoader;
+        module.exports = MillerICAEnhanced;
     }
 
-    console.log("[MILLER-ICA-IMAGE-LOADER] Custom behavior script loaded");
+    console.log("[MILLER-ICA-ENHANCED] Enhanced behavior script loaded");
 })();
