@@ -24,11 +24,11 @@
                         }
                         if ((a = l) < (l = n.lastIndex) - i[0].length && (o = t.substring(a, l - i[0].length)), r[r.length - 1] < 3) {
                             if (e(), "[" === i[0]) r.push(1);
-                            else if ("(" === i[0]) r.push(2);
+                            else if ("("===i[0]) r.push(2);
                             else if (/^["']$/.test(i[0])) r.push(3), h[3] = new RegExp(i[0], "g");
-                            else if ("/*" === i[0]) r.push(4);
+                            else if ("/*"===i[0]) r.push(4);
                             else if (/^[\])]$/.test(i[0]) && r.length > 0) r.pop();
-                            else if (/^(?:\s+|[~+>])$/.test(i[0]) && (s.length > 0 && !d.test(s[s.length - 1]) && 0 === r[r.length - 1] && s.push(" "), 1 === r[r.length - 1] && 5 === s.length && "=" === s[2].charAt(s[2].length - 1) && (s[4] = " " + s[4]), d.test(i[0]))) continue;
+                            else if (/^(?:\s+|[~+>])$/.test(i[0]) && (s.length > 0 && !d.test(s[s.length - 1]) && 0 === r[r.length - 1] && s.push(" "), 1 === r[r.length - 1] && 5 === s.length && "="===s[2].charAt(s[2].length - 1) && (s[4] = " " + s[4]), d.test(i[0]))) continue;
                             s.push(i[0])
                         } else s[s.length - 1] += o, c.test(s[s.length - 1]) && (4 === r[r.length - 1] && (s.length < 2 || d.test(s[s.length - 2]) ? s.pop() : s[s.length - 1] = " ", i[0] = ""), r.pop()), s[s.length - 1] += i[0]
                     }
@@ -89,7 +89,7 @@
                 return e ? i.querySelectorAll(t) : n
             }
             function a(t, e) {
-                return t.match(/\\?.|^$/g).reduce(((t, i) => ('"' !== i || t.sQuote ? "'" !== i || t.quote ? t.quote || t.sQuote || i !== e ? t.a[t.a.length - 1] += i : t.a.push("") : (t.sQuote ^= 1, t.a[t.a.length - 1] += i) : (t.quote ^= 1, t.a[t.a.length - 1] += i), t)), {
+                return t.match(/\\?.|^$/g).reduce(((t, i) => ('"'!==i || t.sQuote?"'"!==i || t.quote?t.quote || t.sQuote || i!==e?t.a[t.a.length - 1] += i : t.a.push("") : (t.sQuote ^= 1, t.a[t.a.length - 1] += i) : (t.quote ^= 1, t.a[t.a.length - 1] += i), t)), {
                     a: [""]
                 }).a
             }
@@ -174,20 +174,20 @@
                 const e = t ? t.contentDocument : document,
                     i = t ? t.contentWindow : window;
                 return new Promise((t => {
-                    "complete" === e.readyState ? t(null) : i.addEventListener("load", t)
+                    "complete"===e.readyState ? t(null) : i.addEventListener("load", t)
                 }))
             }
 
             function u(t) {
                 if (t.toJSON) try {
                     t.__bx__toJSON = t.toJSON, delete t.toJSON
-                } catch (t) {}
+                } catch(t) {}
             }
 
             function m(t) {
                 if (t.__bx__toJSON) try {
                     t.toJSON = t.__bx__toJSON, delete t.__bx__toJSON
-                } catch (t) {}
+                } catch(t) {}
             }
             let g = !1;
 
@@ -198,7 +198,7 @@
             async function w(t, e) {
                 try {
                     return g && (u(Object), u(Object.prototype), u(Array), u(Array.prototype)), t(e)
-                } catch (i) {
+                } catch(i) {
                     return t(JSON.stringify(e))
                 } finally {
                     g && (m(Object), m(Object.prototype), m(Array), m(Array.prototype))
@@ -213,37 +213,37 @@
             }
 
             async function y(t) {
-                if ("function" == typeof self.__bx_addLink) return await w(self.__bx_addLink, t)
+                if ("function"==typeof self.__bx_addLink) return await w(self.__bx_addLink, t)
             }
 
             async function b(t) {
-                return "function" == typeof self.__bx_fetch && await w(self.__bx_fetch, t)
+                return "function"==typeof self.__bx_fetch && await w(self.__bx_fetch, t)
             }
 
             async function v(t) {
-                return "function" != typeof self.__bx_addSet || await w(self.__bx_addSet, t)
+                return "function"!=typeof self.__bx_addSet || await w(self.__bx_addSet, t)
             }
 
             async function x(t = 500, e = 0) {
-                if ("function" == typeof self.__bx_netIdle) return await w(self.__bx_netIdle, {
+                if ("function"==typeof self.__bx_netIdle) return await w(self.__bx_netIdle, {
                     idleTime: t,
                     concurrency: e
                 })
             }
 
             async function S(t) {
-                return "function" == typeof self.__bx_initFlow ? await w(self.__bx_initFlow, t) : -1
+                return "function"==typeof self.__bx_initFlow ? await w(self.__bx_initFlow, t) : -1
             }
 
             async function E(t) {
-                return "function" == typeof self.__bx_nextFlowStep ? await w(self.__bx_nextFlowStep, t) : {
+                return "function"==typeof self.__bx_nextFlowStep ? await w(self.__bx_nextFlowStep, t) : {
                     done: !0,
                     msg: ""
                 }
             }
 
             function L(t, e = "invalid") {
-                "function" == typeof self.__bx_contentCheckFailed && (t() || (f("Behavior content check failed: " + e, "error"), w(self.__bx_contentCheckFailed, e)))
+                "function"==typeof self.__bx_contentCheckFailed && (t() || (f("Behavior content check failed: " + e, "error"), w(self.__bx_contentCheckFailed, e)))
             }
 
             async function k(t) {
@@ -255,7 +255,7 @@
                     let i = null;
                     try {
                         if (i = await e, i) return i
-                    } catch (t) {
+                    } catch(t) {
                         console.warn(t)
                     } finally {
                         delete self.__bx_openResolve
@@ -322,7 +322,7 @@
                 e = e || document;
                 const i = document.evaluate(t, e, null, XPathResult.ORDERED_NODE_ITERATOR_TYPE);
                 let o = null;
-                for (; null !== (o = i.iterateNext());) yield o
+                for (; null!==(o = i.iterateNext());) yield o
             }
 
             function I(t, e) {
@@ -417,7 +417,7 @@
                     try {
                         for await (const t of this) this.debug(t), this.paused && await this.paused;
                         this.debug(this.getState("done!"))
-                    } catch (t) {
+                    } catch(t) {
                         this.error(t.toString())
                     }
                 }
@@ -458,7 +458,7 @@
                 }
 
                 constructor(t, e = {}) {
-                    if (super(), this.behaviorProps = t, this.inst = new t, "function" != typeof this.inst.run || "AsyncGeneratorFunction" !== this.inst.run.constructor.name) throw Error("Invalid behavior: missing `async run*` instance method");
+                    if (super(), this.behaviorProps = t, this.inst = new t, "function"!=typeof this.inst.run || "AsyncGeneratorFunction"!==this.inst.run.constructor.name) throw Error("Invalid behavior: missing `async run*` instance method");
                     let {
                         state: i,
                         opts: n
@@ -475,7 +475,7 @@
                 }
                 wrappedLog(t, e = "info") {
                     let i;
-                    i = "string" == typeof t || t instanceof String ? {
+                    i = "string"==typeof t || t instanceof String ? {
                         msg: t
                     } : t, this.log({ ...i,
                         behavior: this.behaviorProps.id,
@@ -495,7 +495,7 @@
                             msg: "done!",
                             behavior: this.behaviorProps.id
                         })
-                    } catch (t) {
+                    } catch(t) {
                         this.error({
                             msg: t.toString(),
                             behavior: this.behaviorProps.id
@@ -543,10 +543,15 @@
     };
 
     /*! Miller ICA Enhanced Image Loader Behavior */
-    class MillerICAEnhanced {
-        static id = "MillerICAEnhanced";
+    var MillerICAEnhanced = function() {
+        function MillerICAEnhanced() {
+            // Instance properties if needed
+        }
         
-        static init() {
+        // Static properties
+        MillerICAEnhanced.id = "MillerICAEnhanced";
+        
+        MillerICAEnhanced.init = function() {
             return {
                 state: {
                     highResImages: 0,
@@ -568,34 +573,41 @@
                     aggressiveMode: true
                 }
             };
-        }
+        };
 
-        static isMatch() {
-            const url = window.location.href;
-            const path = window.location.pathname;
+        MillerICAEnhanced.isMatch = function() {
+            var url = window.location.href;
+            var path = window.location.pathname;
             console.log("[MILLER-ICA-ENHANCED] Checking match for URL:", url);
             
-            const isMatch = url.includes("miller-ica.cmu.edu") && 
+            var isMatch = url.includes("miller-ica.cmu.edu") && 
                    (path.includes("/exhibitions") || 
                     path.includes("/exhibition/") ||
                     document.querySelector('.exhibition, [class*="exhibition"], .gallery, [class*="gallery"], img[src*="exhibition"], img[src*="gallery"]'));
             
             console.log("[MILLER-ICA-ENHANCED] Match result:", isMatch);
             return isMatch;
-        }
+        };
 
-        async* run(t) {
-            const { Lib: e, state: i, opts: o, log: n } = t;
-            const { sleep: a, xpathNodes: s, scrollIntoView: r, behaviorLog: l } = e;
+        MillerICAEnhanced.prototype.run = function*(t) {
+            var e = t.Lib,
+                i = t.state,
+                o = t.opts,
+                n = t.log,
+                a = e.sleep,
+                s = e.xpathNodes,
+                r = e.scrollIntoView,
+                l = e.behaviorLog,
+                c = e.HistoryState;
             
             // Store initial URL for navigation detection
             t.initialUrl = window.location.href;
-            const startTime = Date.now();
+            var startTime = Date.now();
             
             try {
                 yield n("=== MILLER ICA ENHANCED BEHAVIOR STARTED ===");
-                yield n(`URL: ${window.location.href}`);
-                yield n(`Page Title: ${document.title}`);
+                yield n("URL: " + window.location.href);
+                yield n("Page Title: " + document.title);
                 
                 // Set larger viewport to trigger high-res images
                 yield* this.setViewport(t);
@@ -623,51 +635,55 @@
                 // Final comprehensive image processing
                 yield* this.finalImageHarvest(t);
                 
-                yield n(`=== ENHANCED BEHAVIOR COMPLETE ===`);
-                yield n(`High-res images: ${i.highResImages}, Placeholders replaced: ${i.placeholdersReplaced}`);
-                yield n(`Exhibition links: ${i.exhibitionLinks}, Thumbnails processed: ${i.thumbnailsProcessed}`);
-                yield n(`Background images: ${i.backgroundImages}, Total images found: ${i.totalImagesFound}`);
+                yield n("=== ENHANCED BEHAVIOR COMPLETE ===");
+                yield n("High-res images: " + i.highResImages + ", Placeholders replaced: " + i.placeholdersReplaced);
+                yield n("Exhibition links: " + i.exhibitionLinks + ", Thumbnails processed: " + i.thumbnailsProcessed);
+                yield n("Background images: " + i.backgroundImages + ", Total images found: " + i.totalImagesFound);
                 
             } catch (error) {
-                yield n(`Enhanced behavior error: ${error.message}`);
-                yield n(`Stack: ${error.stack}`);
+                yield n("Enhanced behavior error: " + error.message);
+                yield n("Stack: " + error.stack);
             }
-        }
+        };
 
-        async* setViewport(t) {
-            const { Lib: e, opts: o, log: n } = t;
+        MillerICAEnhanced.prototype.setViewport = function*(t) {
+            var e = t.Lib,
+                i = t.opts,
+                o = t.log;
             
-            yield n("Setting viewport for high-resolution images...");
+            yield o("Setting viewport for high-resolution images...");
             
             try {
                 // Set viewport size to trigger high-res images
-                window.innerWidth = o.viewportWidth;
-                window.innerHeight = o.viewportHeight;
+                window.innerWidth = i.viewportWidth;
+                window.innerHeight = i.viewportHeight;
                 
                 // Set document dimensions
-                document.documentElement.style.width = `${o.viewportWidth}px`;
-                document.documentElement.style.height = `${o.viewportHeight}px`;
-                document.body.style.width = `${o.viewportWidth}px`;
-                document.body.style.height = `${o.viewportHeight}px`;
+                document.documentElement.style.width = i.viewportWidth + "px";
+                document.documentElement.style.height = i.viewportHeight + "px";
+                document.body.style.width = i.viewportWidth + "px";
+                document.body.style.height = i.viewportHeight + "px";
                 
                 // Trigger resize event
                 window.dispatchEvent(new Event('resize'));
                 window.dispatchEvent(new Event('load'));
                 
-                yield n(`Viewport set to ${o.viewportWidth}x${o.viewportHeight}`);
+                yield o("Viewport set to " + i.viewportWidth + "x" + i.viewportHeight);
             } catch (error) {
-                yield n(`Error setting viewport: ${error.message}`);
+                yield o("Error setting viewport: " + error.message);
             }
-        }
+        };
 
-        async* waitForExhibitionContent(t) {
-            const { Lib: e, log: n } = t;
-            const { sleep: a, waitUntil: o } = e;
+        MillerICAEnhanced.prototype.waitForExhibitionContent = function*(t) {
+            var e = t.Lib,
+                i = t.log,
+                o = e.sleep,
+                n = e.waitUntil;
             
-            yield n("Waiting for exhibition content to load...");
+            yield i("Waiting for exhibition content to load...");
             
             // Wait for exhibition-specific elements
-            const exhibitionSelectors = [
+            var exhibitionSelectors = [
                 '.exhibition',
                 '[class*="exhibition"]',
                 '.gallery',
@@ -682,79 +698,86 @@
                 '.show'
             ];
             
-            let maxWaitTime = 15000;
-            const startTime = Date.now();
+            var maxWaitTime = 15000;
+            var startTime = Date.now();
             
             while (Date.now() - startTime < maxWaitTime) {
-                let foundElements = false;
+                var foundElements = false;
                 
-                for (const selector of exhibitionSelectors) {
-                    const elements = document.querySelectorAll(selector);
+                for (var a = 0; a < exhibitionSelectors.length; a++) {
+                    var selector = exhibitionSelectors[a];
+                    var elements = document.querySelectorAll(selector);
                     if (elements.length > 0) {
                         foundElements = true;
-                        yield n(`Found ${elements.length} elements with selector: ${selector}`);
+                        yield i("Found " + elements.length + " elements with selector: " + selector);
                     }
                 }
                 
                 if (foundElements) break;
                 
-                yield n("No exhibition elements found yet, waiting...");
-                await a(1000);
+                yield i("No exhibition elements found yet, waiting...");
+                yield o(1000);
             }
             
             if (Date.now() - startTime >= maxWaitTime) {
-                yield n("Timeout waiting for exhibition content, proceeding anyway...");
+                yield i("Timeout waiting for exhibition content, proceeding anyway...");
             }
             
             // Wait for any initial images to load
-            await a(3000);
-        }
+            yield o(3000);
+        };
 
-        async* discoverAllImages(t) {
-            const { Lib: e, state: i, log: n } = t;
-            const { xpathNodes: o } = e;
+        MillerICAEnhanced.prototype.discoverAllImages = function*(t) {
+            var e = t.Lib,
+                i = t.state,
+                o = t.log;
             
-            yield n("Discovering all images on page...");
+            yield o("Discovering all images on page...");
             
             // Find all images using various methods
-            const allImages = document.querySelectorAll('img');
+            var allImages = document.querySelectorAll('img');
             i.totalImagesFound = allImages.length;
-            yield n(`Found ${allImages.length} total image elements`);
+            yield o("Found " + allImages.length + " total image elements");
             
             // Analyze image sources
-            let highResCount = 0;
-            let placeholderCount = 0;
+            var highResCount = 0;
+            var placeholderCount = 0;
             
-            for (const img of allImages) {
-                const src = img.src || img.currentSrc || '';
+            for (var n = 0; n < allImages.length; n++) {
+                var img = allImages[n];
+                var src = img.src || img.currentSrc || '';
                 
                 if (!src || src.includes('data:') || src.includes('placeholder')) {
                     placeholderCount++;
                 } else if (this.isHighResImage(src)) {
                     highResCount++;
-                    yield n(`High-res image detected: ${src.substring(0, 100)}...`);
+                    yield o("High-res image detected: " + src.substring(0, 100) + "...");
                 }
                 
                 // Check for data attributes
                 if (img.dataset.src || img.dataset.srcset) {
-                    yield n(`Image has data attributes - src: ${img.dataset.src}, srcset: ${img.dataset.srcset}`);
+                    yield o("Image has data attributes - src: " + (img.dataset.src || 'none') + ", srcset: " + (img.dataset.srcset || 'none'));
                 }
             }
             
             i.highResImages = highResCount;
             i.placeholdersReplaced = placeholderCount;
             
-            yield n(`Initial analysis - High-res: ${highResCount}, Placeholders: ${placeholderCount}`);
-        }
+            yield o("Initial analysis - High-res: " + highResCount + ", Placeholders: " + placeholderCount);
+        };
 
-        async* processExhibitionGrid(t) {
-            const { Lib: e, state: i, log: n } = t;
-            const { xpathNodes: o, scrollIntoView: a, sleep: s } = e;
+        MillerICAEnhanced.prototype.processExhibitionGrid = function*(t) {
+            var e = t.Lib,
+                i = t.state,
+                o = t.log,
+                n = e.xpathNodes,
+                a = e.scrollIntoView,
+                s = e.sleep;
             
-            yield n("Processing exhibition grid structure...");
+            yield o("Processing exhibition grid structure...");
             
             // Look for grid containers that might hold exhibitions
-            const gridSelectors = [
+            var gridSelectors = [
                 '//div[contains(@class, "grid")]',
                 '//div[contains(@class, "row")]',
                 '//div[contains(@class, "container")]//div[contains(@class, "col")]',
@@ -766,55 +789,62 @@
                 '//article[.//img]'
             ];
             
-            let processedElements = 0;
+            var processedElements = 0;
             
-            for (const selector of gridSelectors) {
+            for (var r = 0; r < gridSelectors.length; r++) {
                 try {
-                    const elements = Array.from(o(selector));
+                    var selector = gridSelectors[r];
+                    var elements = Array.from(n(selector));
                     if (elements.length > 0) {
-                        yield n(`Found ${elements.length} grid elements with: ${selector}`);
+                        yield o("Found " + elements.length + " grid elements with: " + selector);
                         
-                        for (const element of elements.slice(0, 30)) { // Limit to first 30
+                        for (var l = 0; l < Math.min(elements.length, 30); l++) {
                             if (processedElements >= 50) break; // Overall limit
                             
-                            await a(s);
+                            var element = elements[l];
+                            yield s(100);
                             yield* this.processGridElement(t, element);
                             processedElements++;
                         }
                     }
                 } catch (error) {
-                    yield n(`Error processing selector ${selector}: ${error.message}`);
+                    yield o("Error processing selector " + selector + ": " + error.message);
                 }
             }
             
-            yield n(`Processed ${processedElements} grid elements total`);
-        }
+            yield o("Processed " + processedElements + " grid elements total");
+        };
 
-        async* processGridElement(t, element) {
-            const { Lib: e, state: i, log: n } = t;
-            const { scrollIntoView: o, sleep: a } = e;
+        MillerICAEnhanced.prototype.processGridElement = function*(t, element) {
+            var e = t.Lib,
+                i = t.state,
+                o = t.log,
+                n = e.scrollIntoView,
+                a = e.sleep;
             
             try {
                 // Scroll element into view
-                o(element, { behavior: "instant", block: "center" });
-                await a(300);
+                n(element, { behavior: "instant", block: "center" });
+                yield a(300);
                 
                 // Find all images in this element
-                const images = element.querySelectorAll('img');
+                var images = element.querySelectorAll('img');
                 if (images.length > 0) {
-                    yield n(`Processing ${images.length} images in grid element`);
+                    yield o("Processing " + images.length + " images in grid element");
                     
-                    for (const img of images) {
+                    for (var s = 0; s < images.length; s++) {
+                        var img = images[s];
                         yield* this.forceImageLoad(t, img);
                     }
                 }
                 
                 // Find and process links to exhibitions
-                const links = element.querySelectorAll('a[href*="exhibition"], a[href*="/20"], a[href*="/19"], a[href*="gallery"]');
-                for (const link of links) {
+                var links = element.querySelectorAll('a[href*="exhibition"], a[href*="/20"], a[href*="/19"], a[href*="gallery"]');
+                for (var r = 0; r < links.length; r++) {
+                    var link = links[r];
                     if (link.href && link.href !== window.location.href) {
                         i.exhibitionLinks++;
-                        yield n(`Found exhibition link: ${link.href}`);
+                        yield o("Found exhibition link: " + link.href);
                     }
                 }
                 
@@ -822,19 +852,21 @@
                 yield* this.processElementBackgrounds(t, element);
                 
             } catch (error) {
-                yield n(`Error processing grid element: ${error.message}`);
+                yield o("Error processing grid element: " + error.message);
             }
-        }
+        };
 
-        async* forceImageLoad(t, img) {
-            const { Lib: e, state: i, log: n } = t;
-            const { sleep: a } = e;
+        MillerICAEnhanced.prototype.forceImageLoad = function*(t, img) {
+            var e = t.Lib,
+                i = t.state,
+                o = t.log,
+                n = e.sleep;
             
             try {
-                const originalSrc = img.src;
-                const originalSrcset = img.srcset;
+                var originalSrc = img.src;
+                var originalSrcset = img.srcset;
                 
-                yield n(`Processing image: ${originalSrc ? originalSrc.substring(0, 100) : 'no src'}`);
+                yield o("Processing image: " + (originalSrc ? originalSrc.substring(0, 100) : 'no src'));
                 
                 // Remove lazy loading
                 img.loading = 'eager';
@@ -843,7 +875,7 @@
                 }
                 
                 // Check for data attributes that might contain high-res versions
-                const highResCandidates = [
+                var highResCandidates = [
                     img.dataset.src,
                     img.dataset.srcset,
                     img.dataset.original,
@@ -854,16 +886,17 @@
                     img.getAttribute('data-original'),
                     img.getAttribute('data-large'),
                     img.getAttribute('data-highres')
-                ].filter(Boolean);
+                ].filter(function(candidate) { return candidate; });
                 
-                for (const candidate of highResCandidates) {
+                for (var a = 0; a < highResCandidates.length; a++) {
+                    var candidate = highResCandidates[a];
                     if (candidate && candidate !== originalSrc) {
-                        yield n(`Found high-res candidate: ${candidate.substring(0, 100)}...`);
+                        yield o("Found high-res candidate: " + candidate.substring(0, 100) + "...");
                         
                         try {
                             // Test if this is a better image source
                             if (this.isHighResImage(candidate)) {
-                                yield n(`Setting high-res source: ${candidate.substring(0, 100)}...`);
+                                yield o("Setting high-res source: " + candidate.substring(0, 100) + "...");
                                 
                                 if (candidate.includes(',')) {
                                     // It's a srcset
@@ -874,10 +907,10 @@
                                 }
                                 
                                 i.highResImages++;
-                                await a(500);
+                                yield n(500);
                             }
                         } catch (error) {
-                            yield n(`Error setting high-res candidate: ${error.message}`);
+                            yield o("Error setting high-res candidate: " + error.message);
                         }
                     }
                 }
@@ -885,56 +918,58 @@
                 // Force reload of current image with cache busting if it's low quality
                 if (originalSrc && !originalSrc.includes('data:') && !this.isHighResImage(originalSrc)) {
                     try {
-                        const timestamp = new Date().getTime();
-                        const separator = originalSrc.includes('?') ? '&' : '?';
-                        const bustedSrc = `${originalSrc}${separator}_=${timestamp}`;
+                        var timestamp = new Date().getTime();
+                        var separator = originalSrc.includes('?') ? '&' : '?';
+                        var bustedSrc = originalSrc + separator + "_=" + timestamp;
                         
                         // Create test image to see if we get a better version
-                        const testImg = new Image();
+                        var testImg = new Image();
                         testImg.onload = function() {
-                            yield n(`Cache-busted image loaded successfully`);
+                            // This would need to be handled differently in async generator
                         };
                         testImg.onerror = function() {
-                            yield n(`Cache-busted image failed to load`);
+                            // This would need to be handled differently in async generator
                         };
                         testImg.src = bustedSrc;
                         
                         i.placeholdersReplaced++;
-                        yield n(`Cache-busted image attempt`);
-                        await a(300);
+                        yield o("Cache-busted image attempt");
+                        yield n(300);
                     } catch (error) {
-                        yield n(`Error cache-busting image: ${error.message}`);
+                        yield o("Error cache-busting image: " + error.message);
                     }
                 }
                 
             } catch (error) {
-                yield n(`Error in forceImageLoad: ${error.message}`);
+                yield o("Error in forceImageLoad: " + error.message);
             }
-        }
+        };
 
-        async* processElementBackgrounds(t, element) {
-            const { Lib: e, state: i, log: n } = t;
+        MillerICAEnhanced.prototype.processElementBackgrounds = function*(t, element) {
+            var e = t.Lib,
+                i = t.state,
+                o = t.log;
             
             try {
-                const style = window.getComputedStyle(element);
-                const bgImage = style.backgroundImage;
+                var style = window.getComputedStyle(element);
+                var bgImage = style.backgroundImage;
                 
                 if (bgImage && bgImage !== 'none') {
-                    const urlMatch = bgImage.match(/url\(["']?(.*?)["']?\)/);
+                    var urlMatch = bgImage.match(/url\(["']?(.*?)["']?\)/);
                     if (urlMatch && urlMatch[1]) {
-                        const bgUrl = urlMatch[1].replace(/^["']|["']$/g, '');
+                        var bgUrl = urlMatch[1].replace(/^["']|["']$/g, '');
                         if (bgUrl && !bgUrl.includes('data:')) {
-                            yield n(`Found background image: ${bgUrl.substring(0, 100)}...`);
+                            yield o("Found background image: " + bgUrl.substring(0, 100) + "...");
                             i.backgroundImages++;
                             
                             // Create a hidden image element to force load the background
-                            const bgImg = new Image();
+                            var bgImg = new Image();
                             bgImg.style.display = 'none';
                             bgImg.src = bgUrl;
                             document.body.appendChild(bgImg);
                             
                             // Clean up after a moment
-                            setTimeout(() => {
+                            setTimeout(function() {
                                 if (document.body.contains(bgImg)) {
                                     document.body.removeChild(bgImg);
                                 }
@@ -944,34 +979,39 @@
                 }
                 
                 // Check children for background images
-                const childrenWithBg = element.querySelectorAll('[style*="background-image"]');
-                for (const child of childrenWithBg) {
-                    const childStyle = window.getComputedStyle(child);
-                    const childBg = childStyle.backgroundImage;
+                var childrenWithBg = element.querySelectorAll('[style*="background-image"]');
+                for (var n = 0; n < childrenWithBg.length; n++) {
+                    var child = childrenWithBg[n];
+                    var childStyle = window.getComputedStyle(child);
+                    var childBg = childStyle.backgroundImage;
                     if (childBg && childBg !== 'none') {
-                        const urlMatch = childBg.match(/url\(["']?(.*?)["']?\)/);
-                        if (urlMatch && urlMatch[1]) {
-                            const bgUrl = urlMatch[1].replace(/^["']|["']$/g, '');
-                            yield n(`Found child background image: ${bgUrl.substring(0, 100)}...`);
+                        var childUrlMatch = childBg.match(/url\(["']?(.*?)["']?\)/);
+                        if (childUrlMatch && childUrlMatch[1]) {
+                            var childBgUrl = childUrlMatch[1].replace(/^["']|["']$/g, '');
+                            yield o("Found child background image: " + childBgUrl.substring(0, 100) + "...");
                             i.backgroundImages++;
                         }
                     }
                 }
             } catch (error) {
-                yield n(`Error processing backgrounds: ${error.message}`);
+                yield o("Error processing backgrounds: " + error.message);
             }
-        }
+        };
 
-        async* aggressiveScrollStrategy(t, startTime) {
-            const { Lib: e, state: i, opts: o, log: n } = t;
-            const { sleep: a, waitUntil: s } = e;
+        MillerICAEnhanced.prototype.aggressiveScrollStrategy = function*(t, startTime) {
+            var e = t.Lib,
+                i = t.state,
+                o = t.opts,
+                n = t.log,
+                a = e.sleep,
+                s = e.waitUntil;
             
             yield n("Starting aggressive scroll strategy...");
             
-            let scrollCount = 0;
-            const scrollIncrement = 400;
-            let currentPosition = 0;
-            const maxScroll = Math.max(
+            var scrollCount = 0;
+            var scrollIncrement = 400;
+            var currentPosition = 0;
+            var maxScroll = Math.max(
                 document.documentElement.scrollHeight,
                 document.body.scrollHeight,
                 document.documentElement.offsetHeight,
@@ -991,55 +1031,65 @@
                 scrollCount++;
                 i.scrollsCompleted++;
                 
-                yield n(`Scroll ${scrollCount}/${o.maxScrolls} - Position: ${currentPosition}/${maxScroll}`);
+                yield n("Scroll " + scrollCount + "/" + o.maxScrolls + " - Position: " + currentPosition + "/" + maxScroll);
                 
                 // Wait for images to load after scroll
-                await a(o.scrollDelay);
+                yield a(o.scrollDelay);
                 
                 // Process any visible images
-                const visibleImages = Array.from(document.querySelectorAll('img')).filter(img => {
+                var allImages = document.querySelectorAll('img');
+                var visibleImages = [];
+                for (var r = 0; r < allImages.length; r++) {
+                    var img = allImages[r];
                     try {
-                        const rect = img.getBoundingClientRect();
-                        return rect.top >= -100 && rect.bottom <= (window.innerHeight + 100);
+                        var rect = img.getBoundingClientRect();
+                        if (rect.top >= -100 && rect.bottom <= (window.innerHeight + 100)) {
+                            visibleImages.push(img);
+                        }
                     } catch (e) {
-                        return false;
+                        // Skip if error getting bounding rect
                     }
-                });
+                }
                 
                 if (visibleImages.length > 0) {
-                    yield n(`Processing ${visibleImages.length} visible images after scroll`);
-                    for (const img of visibleImages.slice(0, 20)) { // Limit processing
-                        yield* this.forceImageLoad(t, img);
+                    yield n("Processing " + visibleImages.length + " visible images after scroll");
+                    for (var l = 0; l < Math.min(visibleImages.length, 20); l++) {
+                        var visibleImg = visibleImages[l];
+                        yield* this.forceImageLoad(t, visibleImg);
                     }
                 }
                 
                 // Small delay between scrolls
-                await a(300);
+                yield a(300);
             }
             
-            yield n(`Aggressive scroll completed: ${scrollCount} scrolls`);
-        }
+            yield n("Aggressive scroll completed: " + scrollCount + " scrolls");
+        };
 
-        async* forceAllImageSources(t) {
-            const { Lib: e, state: i, log: n } = t;
-            const { sleep: a } = e;
+        MillerICAEnhanced.prototype.forceAllImageSources = function*(t) {
+            var e = t.Lib,
+                i = t.state,
+                o = t.log,
+                n = e.sleep;
             
-            yield n("Forcing all potential image sources to load...");
+            yield o("Forcing all potential image sources to load...");
             
             // Handle picture elements
-            const pictures = document.querySelectorAll('picture');
-            yield n(`Found ${pictures.length} picture elements`);
+            var pictures = document.querySelectorAll('picture');
+            yield o("Found " + pictures.length + " picture elements");
             
-            for (const picture of pictures) {
+            for (var a = 0; a < pictures.length; a++) {
                 try {
-                    const sources = picture.querySelectorAll('source');
-                    const img = picture.querySelector('img');
+                    var picture = pictures[a];
+                    var sources = picture.querySelectorAll('source');
+                    var img = picture.querySelector('img');
                     
-                    for (const source of sources) {
+                    for (var s = 0; s < sources.length; s++) {
+                        var source = sources[s];
                         if (source.dataset.srcset && !source.srcset) {
                             source.srcset = source.dataset.srcset;
                             i.highResImages++;
-                            yield n(`Forced source srcset: ${source.dataset.srcset.substring(0, 100)}...`);
+                            yield o("Forced source srcset: " + source.dataset.srcset.substring(0, 100) + "...");
                         }
                     }
                     
@@ -1047,21 +1097,26 @@
                         yield* this.forceImageLoad(t, img);
                     }
                 } catch (error) {
-                    yield n(`Error processing picture element: ${error.message}`);
+                    yield o("Error processing picture element: " + error.message);
                 }
             }
             
-            await a(2000);
-        }
+            yield n(2000);
+        };
 
-        async* clickExhibitionThumbnails(t, startTime) {
-            const { Lib: e, state: i, opts: o, log: n } = t;
-            const { sleep: a, scrollIntoView: s, HistoryState: r } = e;
+        MillerICAEnhanced.prototype.clickExhibitionThumbnails = function*(t, startTime) {
+            var e = t.Lib,
+                i = t.state,
+                o = t.opts,
+                n = t.log,
+                a = e.sleep,
+                s = e.scrollIntoView,
+                r = e.HistoryState;
             
             yield n("Clicking exhibition thumbnails to trigger high-res loads...");
             
             // Find clickable exhibition elements
-            const thumbnailSelectors = [
+            var thumbnailSelectors = [
                 'a[href*="exhibition"] img',
                 '.thumbnail img',
                 '.gallery-item img',
@@ -1073,24 +1128,36 @@
                 'a[href*="/19"] img'
             ];
             
-            const thumbnails = [];
-            for (const selector of thumbnailSelectors) {
+            var thumbnails = [];
+            for (var l = 0; l < thumbnailSelectors.length; l++) {
                 try {
-                    const elements = document.querySelectorAll(selector);
+                    var selector = thumbnailSelectors[l];
+                    var elements = document.querySelectorAll(selector);
                     if (elements.length > 0) {
-                        thumbnails.push(...Array.from(elements));
-                        yield n(`Found ${elements.length} thumbnails with: ${selector}`);
+                        for (var c = 0; c < elements.length; c++) {
+                            thumbnails.push(elements[c]);
+                        }
+                        yield n("Found " + elements.length + " thumbnails with: " + selector);
                     }
                 } catch (error) {
-                    yield n(`Error finding thumbnails with ${selector}: ${error.message}`);
+                    yield n("Error finding thumbnails with " + selector + ": " + error.message);
                 }
             }
             
             // Remove duplicates
-            const uniqueThumbnails = [...new Set(thumbnails)];
-            yield n(`Found ${uniqueThumbnails.length} unique thumbnails to click`);
+            var uniqueThumbnails = [];
+            var seen = {};
+            for (var d = 0; d < thumbnails.length; d++) {
+                var thumb = thumbnails[d];
+                if (!seen[thumb.src]) {
+                    seen[thumb.src] = true;
+                    uniqueThumbnails.push(thumb);
+                }
+            }
             
-            for (const thumbnail of uniqueThumbnails.slice(0, 15)) { // Limit to first 15
+            yield n("Found " + uniqueThumbnails.length + " unique thumbnails to click");
+            
+            for (var h = 0; h < Math.min(uniqueThumbnails.length, 15); h++) {
                 if ((Date.now() - startTime) > o.maxRuntime) {
                     yield n("Time limit reached, stopping thumbnail clicks");
                     break;
@@ -1098,31 +1165,32 @@
                 
                 try {
                     i.thumbnailsProcessed++;
+                    var thumbnail = uniqueThumbnails[h];
                     
                     // Find the clickable parent (usually an <a> tag)
-                    let clickable = thumbnail.closest('a');
+                    var clickable = thumbnail.closest('a');
                     if (!clickable) {
                         clickable = thumbnail.parentElement;
                     }
                     
                     if (clickable && typeof clickable.click === 'function') {
-                        const originalUrl = window.location.href;
+                        var originalUrl = window.location.href;
                         
-                        yield n(`Clicking thumbnail ${i.thumbnailsProcessed}/${uniqueThumbnails.length}`);
+                        yield n("Clicking thumbnail " + i.thumbnailsProcessed + "/" + uniqueThumbnails.length);
                         s(clickable, { behavior: "instant", block: "center" });
-                        await a(1000);
+                        yield a(1000);
                         
                         // Store current state for navigation
-                        const historyState = new r(() => clickable.click());
+                        var historyState = new r(function() { clickable.click(); });
                         
-                        await a(3000);
+                        yield a(3000);
                         
                         // Check if we navigated away
                         if (window.location.href !== originalUrl) {
-                            yield n(`Navigated to: ${window.location.href}`);
+                            yield n("Navigated to: " + window.location.href);
                             
                             // Wait for the new page to load
-                            await a(5000);
+                            yield a(5000);
                             
                             // Process images on the new page
                             yield* this.discoverAllImages(t);
@@ -1130,31 +1198,34 @@
                             
                             // Go back to exhibitions page
                             yield n("Returning to exhibitions page...");
-                            await historyState.goBack();
-                            await a(3000);
+                            yield historyState.goBack();
+                            yield a(3000);
                         }
                     }
                 } catch (error) {
-                    yield n(`Error clicking thumbnail: ${error.message}`);
+                    yield n("Error clicking thumbnail: " + error.message);
                 }
             }
-        }
+        };
 
-        async* finalImageHarvest(t) {
-            const { Lib: e, state: i, log: n } = t;
-            const { sleep: a } = e;
+        MillerICAEnhanced.prototype.finalImageHarvest = function*(t) {
+            var e = t.Lib,
+                i = t.state,
+                o = t.log,
+                n = e.sleep;
             
-            yield n("Performing final image harvest...");
+            yield o("Performing final image harvest...");
             
             // Final pass through all images
-            const allImages = document.querySelectorAll('img');
-            yield n(`Final harvest: ${allImages.length} total images found`);
+            var allImages = document.querySelectorAll('img');
+            yield o("Final harvest: " + allImages.length + " total images found");
             
-            let highResCount = 0;
-            let finalHighResUrls = [];
+            var highResCount = 0;
+            var finalHighResUrls = [];
             
-            for (const img of allImages) {
-                const src = img.src || img.currentSrc || '';
+            for (var a = 0; a < allImages.length; a++) {
+                var img = allImages[a];
+                var src = img.src || img.currentSrc || '';
                 if (src && !src.includes('data:') && !src.includes('placeholder')) {
                     if (this.isHighResImage(src)) {
                         highResCount++;
@@ -1170,45 +1241,45 @@
             
             // Log some high-res URLs for debugging
             if (finalHighResUrls.length > 0) {
-                yield n("Sample high-res URLs found:");
-                for (const url of finalHighResUrls.slice(0, 5)) {
-                    yield n(`  - ${url.substring(0, 150)}...`);
+                yield o("Sample high-res URLs found:");
+                for (var s = 0; s < Math.min(finalHighResUrls.length, 5); s++) {
+                    yield o("  - " + finalHighResUrls[s].substring(0, 150) + "...");
                 }
             }
             
-            yield n(`Final count: ${highResCount} high-resolution images identified`);
+            yield o("Final count: " + highResCount + " high-resolution images identified");
             
             // Wait for any final loads
-            yield n("Waiting for final image loads...");
-            await a(5000);
-        }
+            yield o("Waiting for final image loads...");
+            yield n(5000);
+        };
 
-        isHighResImage(url) {
+        MillerICAEnhanced.prototype.isHighResImage = function(url) {
             if (!url) return false;
             
-            const highResIndicators = [
+            var highResIndicators = [
                 'large', 'high', 'original', 'full', 'max', 'big',
                 '1920', '1080', '1440', '2048', '2560', '3840',
                 'xlarge', 'xxlarge', 'hq', 'highres', 'high-resolution'
             ];
             
-            const lowResIndicators = [
+            var lowResIndicators = [
                 'thumb', 'small', 'tiny', 'mini', 'placeholder',
                 '50x50', '100x100', '150x150', '200x200', '300x300'
             ];
             
-            const urlLower = url.toLowerCase();
+            var urlLower = url.toLowerCase();
             
             // Check for low-res indicators first
-            for (const indicator of lowResIndicators) {
-                if (urlLower.includes(indicator)) {
+            for (var i = 0; i < lowResIndicators.length; i++) {
+                if (urlLower.includes(lowResIndicators[i])) {
                     return false;
                 }
             }
             
             // Check for high-res indicators
-            for (const indicator of highResIndicators) {
-                if (urlLower.includes(indicator)) {
+            for (var o = 0; o < highResIndicators.length; o++) {
+                if (urlLower.includes(highResIndicators[o])) {
                     return true;
                 }
             }
@@ -1219,33 +1290,48 @@
             }
             
             return false;
-        }
+        };
 
-        async awaitPageLoad(t) {
-            const { Lib: e, log: i } = t;
-            const { sleep: o, waitUntil: n } = e;
+        MillerICAEnhanced.prototype.awaitPageLoad = function(t) {
+            var e = t.Lib,
+                i = t.log,
+                o = e.sleep,
+                n = e.waitUntil;
             
             i("Enhanced Miller ICA behavior waiting for page...");
             
             // Store initial URL for navigation detection
             t.initialUrl = window.location.href;
             
-            // Wait for exhibition-specific content or general page load
-            await n(() => {
-                return document.readyState === 'complete' && 
-                       document.querySelector('body') && 
-                       (document.querySelector('.exhibition') || 
-                        document.querySelector('[class*="exhibition"]') ||
-                        document.querySelector('img') ||
-                        document.querySelector('main') ||
-                        document.querySelector('#main'));
-            }, 25000);
-            
-            // Additional wait for dynamic content
-            await o(5000);
-            i("Enhanced page load wait complete");
-        }
-    }
+            return new Promise(function(resolve) {
+                var checkContent = function() {
+                    if (document.readyState === 'complete' && 
+                        document.querySelector('body') && 
+                        (document.querySelector('.exhibition') || 
+                         document.querySelector('[class*="exhibition"]') ||
+                         document.querySelector('img') ||
+                         document.querySelector('main') ||
+                         document.querySelector('#main'))) {
+                        i("Enhanced page load wait complete");
+                        resolve();
+                    } else {
+                        setTimeout(checkContent, 1000);
+                    }
+                };
+                
+                // Start checking
+                checkContent();
+                
+                // Timeout after 25 seconds
+                setTimeout(function() {
+                    i("Page load timeout, proceeding anyway");
+                    resolve();
+                }, 25000);
+            });
+        };
+
+        return MillerICAEnhanced;
+    }();
 
     // Install the behavior
     if (typeof self !== 'undefined') {
